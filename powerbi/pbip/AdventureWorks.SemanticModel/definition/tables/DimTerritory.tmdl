@@ -1,0 +1,49 @@
+table DimTerritory
+	lineageTag: a76fecd8-6816-4d86-b709-7644f5ba8bca
+
+	column SalesTerritoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 43251b24-564e-4876-bd52-72b34a73ab14
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 91f10914-7461-41e7-859e-1d810a52ec7d
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: c93ca796-e410-45de-ad1f-9344587dd7f4
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Group
+		dataType: string
+		lineageTag: 9cf03ad5-0e82-485a-be2e-18868d063c32
+		summarizeBy: none
+		sourceColumn: Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTerritory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl & "DimTerritory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Group", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

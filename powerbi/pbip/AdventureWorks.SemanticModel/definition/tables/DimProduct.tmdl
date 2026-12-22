@@ -1,0 +1,89 @@
+table DimProduct
+	lineageTag: 6284ac58-b5c8-4fb3-91b4-0b9fc0d94159
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: dabcdb21-265b-451b-853c-33c1e339f238
+		summarizeBy: none
+		sourceColumn: ProductKey
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCode
+		dataType: string
+		lineageTag: d894f322-e73b-4583-8c80-9d72a3ef22a7
+		summarizeBy: none
+		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: fad6cc73-47f5-4554-b55a-c813d7c544bb
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: e9d0c043-e3ae-4664-b89b-5b3ded036817
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 65ea6311-bfbe-4e01-bff9-2d04fa81bdd4
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Color
+		dataType: string
+		lineageTag: 8646b250-2983-4b98-9415-032254a2492d
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		lineageTag: dde9b6ae-85f6-4c7e-b4bd-6d2419ac5f1b
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: decimal
+		lineageTag: 2d4dc90b-4e75-4956-8a29-aee15b38c604
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductStatus
+		dataType: string
+		lineageTag: 6cba9d2a-d820-433a-aee0-aa114df44782
+		summarizeBy: none
+		sourceColumn: ProductStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl & "DimProduct.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ProductKey", Int64.Type}, {"ProductCode", type text}, {"Product", type text}, {"Subcategory", type text}, {"Category", type text}, {"Color", type text}, {"Model", type text}, {"ListPrice", Currency.Type}, {"ProductStatus", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

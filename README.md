@@ -38,6 +38,8 @@ The `rpt` views combine internet and reseller sales into one fact table, flatten
 | `sql/04_data_quality_checks.sql` | Orphan keys, duplicate order lines, date logic and amount consistency checks |
 | `powerbi/measures.dax` | DAX measures: margin, YTD, prior year, YoY %, rolling 3 months, share of total, ranking, new customers |
 | `powerbi/model_and_report.md` | Relationships, model settings and report page design |
+| `powerbi/pbip/` | Power BI project (open `AdventureWorks.pbip`): semantic model in TMDL and the 4-page report |
+| `data/` | CSV extracts of the `rpt` views used by the Power BI project |
 | `docs/screenshots/` | Report screenshots |
 
 ## Key findings
@@ -64,6 +66,10 @@ Power BI report screenshots will be added here. The model, measures and page des
 -->
 
 ## How to run
+
+**Quick start (no SQL Server needed):** download the repository, open `powerbi/pbip/AdventureWorks.pbip` in Power BI Desktop and refresh. The model loads CSV extracts of the reporting views from `data/` on GitHub (choose *Anonymous* when asked for credentials).
+
+**Full setup:**
 
 1. Install SQL Server (Developer or Express edition) and SSMS.
 2. Download `AdventureWorksDW2022.bak` from the [official Microsoft page](https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure) and restore it.

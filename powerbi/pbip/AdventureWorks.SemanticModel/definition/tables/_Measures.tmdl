@@ -1,0 +1,113 @@
+table _Measures
+	lineageTag: 62459346-f958-49ca-a6e5-b3569a884f77
+
+	measure Revenue = SUM ( FactSales[SalesAmount] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 4502ae04-b436-42bd-a0ec-7dc8b5237fa7
+
+	measure 'Total Cost' = SUM ( FactSales[TotalProductCost] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: e4828b22-de20-40a8-9c49-92534333403b
+
+	measure 'Gross Profit' = [Revenue] - [Total Cost]
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 2a23330d-237f-4c32-b53a-8d02469e82d8
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 1e7c6efa-9015-49a8-8ff3-818070db1b60
+
+	measure Quantity = SUM ( FactSales[Quantity] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 65b1a9bf-128c-4286-b26e-dcecdc73721f
+
+	measure Orders = DISTINCTCOUNT ( FactSales[SalesOrderNumber] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 2d8eba2c-c55e-4f92-ba42-449799fee73b
+
+	measure 'Average Order Value' = DIVIDE ( [Revenue], [Orders] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 5b5f380d-4dcd-42e5-83a5-5de1d2a7513d
+
+	measure Customers = DISTINCTCOUNTNOBLANK ( FactSales[CustomerKey] )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: ff20eac9-5abd-4479-8633-45711c7de707
+
+	measure 'Revenue YTD' = TOTALYTD ( [Revenue], DimDate[Date] )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 25d0f1de-484a-49a7-b903-bb9ab4b44988
+
+	measure 'Revenue PY' = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: bc160348-9e29-4219-9564-490960848078
+
+	measure 'Revenue YoY %' = DIVIDE ( [Revenue] - [Revenue PY], [Revenue PY] )
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: 5e18d216-60bb-4825-bcb1-632118b6feb7
+
+	measure 'Revenue Rolling 3M' = CALCULATE ( [Revenue], DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH ) )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 9fdd9fdd-5092-43cd-be8a-87fa6fec28f9
+
+	measure 'Revenue % of Total' = DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED () ) )
+		formatString: 0.0%
+		displayFolder: Share
+		lineageTag: 861a39ff-b2b1-43f2-8836-4a0b3d9f0b0a
+
+	measure 'Product Rank' = IF ( ISINSCOPE ( DimProduct[Product] ), RANKX ( ALLSELECTED ( DimProduct[Product] ), [Revenue], , DESC, DENSE ) )
+		formatString: #,0
+		displayFolder: Share
+		lineageTag: 59ec81bc-6bad-4360-9f3c-08e8bde09ab8
+
+	measure 'New Customers' =
+			VAR PeriodStart = MIN ( DimDate[Date] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( FactSales[CustomerKey] ),
+			            NOT ISBLANK ( FactSales[CustomerKey] )
+			                && CALCULATE ( MIN ( FactSales[OrderDate] ), ALL ( DimDate ) ) >= PeriodStart
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 2e58bf39-fe32-4784-82e8-ad87057b0635
+
+	measure 'Returning Customers' = [Customers] - [New Customers]
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 97535281-3f50-4c35-98e6-34e8ff66ef35
+
+	measure 'Internet Revenue' = CALCULATE ( [Revenue], FactSales[Channel] = "Internet" )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 10821062-5769-488b-8487-963d35a6a32d
+
+	measure 'Internet Avg Order Value' = CALCULATE ( [Average Order Value], FactSales[Channel] = "Internet" )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 7d88c002-3506-4a15-8f0f-28e8d3d9cf14
+
+	column Value
+		dataType: int64
+		isHidden
+		lineageTag: 9b34db2f-3351-4ad0-9f42-849df44bd3e7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = {0}
+

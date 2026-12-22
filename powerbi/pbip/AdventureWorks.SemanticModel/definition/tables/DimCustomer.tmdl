@@ -1,0 +1,97 @@
+table DimCustomer
+	lineageTag: 3f4f1e28-4474-4cbd-9583-3dee5789d3a3
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: dceb18ce-21fc-4db1-9298-8b1d32a6faf8
+		summarizeBy: none
+		sourceColumn: CustomerKey
+		isHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: ea19f956-ebd6-49a4-ab99-7bc3cba198d8
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 21c87c5e-5969-403e-93a8-0b91720ade9e
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearlyIncome
+		dataType: decimal
+		lineageTag: 8906b9d9-5888-4a02-9e2a-5b494bbd314f
+		summarizeBy: sum
+		sourceColumn: YearlyIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeBand
+		dataType: string
+		lineageTag: 8cfd75a0-27a8-4b03-981d-bb7c0ecd4a42
+		summarizeBy: none
+		sourceColumn: IncomeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Education
+		dataType: string
+		lineageTag: 93d7396c-5db4-4e23-bc01-54e1ed922022
+		summarizeBy: none
+		sourceColumn: Education
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: cd7c481d-9fa9-46e8-85c3-b4d88b1ee4c9
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 144ed5b7-2ac2-4744-9805-bb2a49e22302
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateProvince
+		dataType: string
+		lineageTag: 8a52b612-f192-4861-8f0f-fa15ab9db3bc
+		summarizeBy: none
+		sourceColumn: StateProvince
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: a545bbba-d7d6-4827-8d34-322a9f279faa
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataUrl & "DimCustomer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CustomerKey", Int64.Type}, {"Customer", type text}, {"Gender", type text}, {"YearlyIncome", Currency.Type}, {"IncomeBand", type text}, {"Education", type text}, {"Occupation", type text}, {"City", type text}, {"StateProvince", type text}, {"Country", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
