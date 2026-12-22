@@ -1,12 +1,12 @@
 table DimDate
 	dataCategory: Time
-	lineageTag: 09b69e17-fd1b-47f8-9a36-eed8b8b6e7d0
+	lineageTag: e1864967-b917-4b50-b97f-02d9e22cddf9
 
 	column Date
 		dataType: dateTime
 		isKey
 		formatString: yyyy-mm-dd
-		lineageTag: e7ea4edf-5797-4d8a-8c45-4dc6ef27bef2
+		lineageTag: df0acba6-56b7-484c-a227-a78c7e42c8ae
 		summarizeBy: none
 		sourceColumn: [Date]
 
@@ -14,7 +14,7 @@ table DimDate
 
 	column Year
 		dataType: int64
-		lineageTag: 385ebed8-f6e8-4ef8-a8cf-f4bc83bf9de9
+		lineageTag: f3d62930-6a5b-4372-a6be-69b873dd3cb2
 		summarizeBy: none
 		sourceColumn: [Year]
 
@@ -22,7 +22,7 @@ table DimDate
 
 	column Quarter
 		dataType: string
-		lineageTag: bb541bc2-4088-4f9c-a8f8-3098af6d6f1e
+		lineageTag: b028b7d5-157f-4d20-9ca2-b2063bd407ab
 		summarizeBy: none
 		sourceColumn: [Quarter]
 
@@ -30,7 +30,7 @@ table DimDate
 
 	column 'Month Number'
 		dataType: int64
-		lineageTag: caffe9b1-fb08-440d-b5ab-ead32e72a301
+		lineageTag: 888fcc31-616f-4a80-8c03-1632c332617c
 		summarizeBy: none
 		sourceColumn: [Month Number]
 
@@ -38,7 +38,7 @@ table DimDate
 
 	column Month
 		dataType: string
-		lineageTag: b45fa776-829d-4d52-8bd0-ce163439830d
+		lineageTag: a5b19cbe-2d0d-41a9-b84f-58e8838483f1
 		summarizeBy: none
 		sourceColumn: [Month]
 		sortByColumn: 'Month Number'
@@ -47,7 +47,7 @@ table DimDate
 
 	column 'Year Month'
 		dataType: string
-		lineageTag: dc07046d-6343-43d4-9a77-ea31fa0eef3f
+		lineageTag: e0ef5176-0197-4be2-a7ec-b7e7aa11a7e0
 		summarizeBy: none
 		sourceColumn: [Year Month]
 

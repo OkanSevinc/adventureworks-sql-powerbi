@@ -1,10 +1,10 @@
 table DimTerritory
-	lineageTag: a76fecd8-6816-4d86-b709-7644f5ba8bca
+	lineageTag: 2b2c8592-a65b-4213-959d-5fdf59165688
 
 	column SalesTerritoryKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 43251b24-564e-4876-bd52-72b34a73ab14
+		lineageTag: 0479069d-55ef-4434-b2e8-b91322228559
 		summarizeBy: none
 		sourceColumn: SalesTerritoryKey
 		isHidden
@@ -13,7 +13,7 @@ table DimTerritory
 
 	column Region
 		dataType: string
-		lineageTag: 91f10914-7461-41e7-859e-1d810a52ec7d
+		lineageTag: e4e9ae8a-e0b5-431f-bd11-31d70c85d921
 		summarizeBy: none
 		sourceColumn: Region
 
@@ -21,7 +21,7 @@ table DimTerritory
 
 	column Country
 		dataType: string
-		lineageTag: c93ca796-e410-45de-ad1f-9344587dd7f4
+		lineageTag: be0ad4ce-2862-4341-ae1c-5da901f73803
 		summarizeBy: none
 		sourceColumn: Country
 
@@ -29,7 +29,7 @@ table DimTerritory
 
 	column Group
 		dataType: string
-		lineageTag: 9cf03ad5-0e82-485a-be2e-18868d063c32
+		lineageTag: be9b36dc-22f9-4145-aff5-99c3fbf8d31a
 		summarizeBy: none
 		sourceColumn: Group
 

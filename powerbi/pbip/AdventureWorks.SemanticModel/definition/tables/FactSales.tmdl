@@ -1,9 +1,9 @@
 table FactSales
-	lineageTag: 37f00c5a-f4c3-48ab-903b-644043930e84
+	lineageTag: f896d9d1-cbba-4eee-8f4e-9be40d733a54
 
 	column Channel
 		dataType: string
-		lineageTag: f567b29e-2ecb-4a57-bfa2-0cfa5846fe0f
+		lineageTag: 01bcd405-3cf7-42cb-8ea7-73602a68d281
 		summarizeBy: none
 		sourceColumn: Channel
 
@@ -11,7 +11,7 @@ table FactSales
 
 	column SalesOrderNumber
 		dataType: string
-		lineageTag: 68ee578c-c736-4842-b23f-c28d88e1c8c8
+		lineageTag: 5a224eae-fcc0-43d4-abf4-6d21a151b924
 		summarizeBy: none
 		sourceColumn: SalesOrderNumber
 		isHidden
@@ -21,7 +21,7 @@ table FactSales
 	column OrderDate
 		dataType: dateTime
 		formatString: yyyy-mm-dd
-		lineageTag: d3d74166-d0d2-47d2-99c1-eaa5d912d720
+		lineageTag: 73c55e3e-8608-4e01-ae23-fa54bc674978
 		summarizeBy: none
 		sourceColumn: OrderDate
 		isHidden
@@ -31,7 +31,7 @@ table FactSales
 	column ProductKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 77126dc5-4328-4e97-a5ba-1657ce6576de
+		lineageTag: 4baf9af1-6eb9-4a55-91d2-e1b84a0e58bd
 		summarizeBy: none
 		sourceColumn: ProductKey
 		isHidden
@@ -41,7 +41,7 @@ table FactSales
 	column CustomerKey
 		dataType: int64
 		formatString: 0
-		lineageTag: b68aef53-3549-4755-bdb4-fa5c5ffa7fb2
+		lineageTag: c85b7a10-435c-4037-bcea-d568872dc552
 		summarizeBy: none
 		sourceColumn: CustomerKey
 		isHidden
@@ -51,7 +51,7 @@ table FactSales
 	column SalesTerritoryKey
 		dataType: int64
 		formatString: 0
-		lineageTag: e6806526-07e4-4345-ad08-5e138ddd680d
+		lineageTag: d008ba10-acf2-4810-870d-903a36ee4e92
 		summarizeBy: none
 		sourceColumn: SalesTerritoryKey
 		isHidden
@@ -61,7 +61,7 @@ table FactSales
 	column Quantity
 		dataType: int64
 		formatString: 0
-		lineageTag: 7db96691-42d2-466f-86f5-3f6ee6894b9e
+		lineageTag: 5700f71b-b1b0-4426-8e86-9ffb67631a43
 		summarizeBy: none
 		sourceColumn: Quantity
 		isHidden
@@ -70,7 +70,7 @@ table FactSales
 
 	column SalesAmount
 		dataType: decimal
-		lineageTag: ed081c2f-d111-4756-8be6-113007e38374
+		lineageTag: 625c4013-08dd-46dc-8282-be54edbb0340
 		summarizeBy: none
 		sourceColumn: SalesAmount
 		isHidden
@@ -79,7 +79,7 @@ table FactSales
 
 	column TotalProductCost
 		dataType: decimal
-		lineageTag: bcbf89a0-3124-4beb-9bd3-1ccb9060ee14
+		lineageTag: dfa55c6a-f254-4946-9157-928b38f26268
 		summarizeBy: none
 		sourceColumn: TotalProductCost
 		isHidden
@@ -88,7 +88,7 @@ table FactSales
 
 	column DiscountAmount
 		dataType: decimal
-		lineageTag: 62b78db5-5782-413e-b165-c426f3239132
+		lineageTag: 3bfad9cf-95c0-420b-9b18-09bb6ef76c75
 		summarizeBy: none
 		sourceColumn: DiscountAmount
 		isHidden

@@ -1,10 +1,10 @@
 table DimCustomer
-	lineageTag: 3f4f1e28-4474-4cbd-9583-3dee5789d3a3
+	lineageTag: f9649c56-deb6-484f-915c-542d5bfc7b42
 
 	column CustomerKey
 		dataType: int64
 		formatString: 0
-		lineageTag: dceb18ce-21fc-4db1-9298-8b1d32a6faf8
+		lineageTag: 10bfd525-2c8a-4c53-a1fe-eb304cefa9f6
 		summarizeBy: none
 		sourceColumn: CustomerKey
 		isHidden
@@ -13,7 +13,7 @@ table DimCustomer
 
 	column Customer
 		dataType: string
-		lineageTag: ea19f956-ebd6-49a4-ab99-7bc3cba198d8
+		lineageTag: 1a7929b8-bc63-41b3-822e-f566eb888823
 		summarizeBy: none
 		sourceColumn: Customer
 
@@ -21,7 +21,7 @@ table DimCustomer
 
 	column Gender
 		dataType: string
-		lineageTag: 21c87c5e-5969-403e-93a8-0b91720ade9e
+		lineageTag: 28e72998-2900-402a-a1a8-8c7442951815
 		summarizeBy: none
 		sourceColumn: Gender
 
@@ -29,7 +29,7 @@ table DimCustomer
 
 	column YearlyIncome
 		dataType: decimal
-		lineageTag: 8906b9d9-5888-4a02-9e2a-5b494bbd314f
+		lineageTag: e37627ce-e7ad-4ab3-a970-217bef57204d
 		summarizeBy: sum
 		sourceColumn: YearlyIncome
 
@@ -37,7 +37,7 @@ table DimCustomer
 
 	column IncomeBand
 		dataType: string
-		lineageTag: 8cfd75a0-27a8-4b03-981d-bb7c0ecd4a42
+		lineageTag: 9105784f-7696-4e95-85f9-253e5f60a32b
 		summarizeBy: none
 		sourceColumn: IncomeBand
 
@@ -45,7 +45,7 @@ table DimCustomer
 
 	column Education
 		dataType: string
-		lineageTag: 93d7396c-5db4-4e23-bc01-54e1ed922022
+		lineageTag: da0aae5d-37ed-44f2-a0f1-97cc2c12fc24
 		summarizeBy: none
 		sourceColumn: Education
 
@@ -53,7 +53,7 @@ table DimCustomer
 
 	column Occupation
 		dataType: string
-		lineageTag: cd7c481d-9fa9-46e8-85c3-b4d88b1ee4c9
+		lineageTag: 6eaf2f64-a4ec-42b2-9d12-ed5e7c0023ce
 		summarizeBy: none
 		sourceColumn: Occupation
 
@@ -61,7 +61,7 @@ table DimCustomer
 
 	column City
 		dataType: string
-		lineageTag: 144ed5b7-2ac2-4744-9805-bb2a49e22302
+		lineageTag: 3515bade-924d-45cd-9f9c-76bbd300e83e
 		summarizeBy: none
 		sourceColumn: City
 
@@ -69,7 +69,7 @@ table DimCustomer
 
 	column StateProvince
 		dataType: string
-		lineageTag: 8a52b612-f192-4861-8f0f-fa15ab9db3bc
+		lineageTag: ba34e73b-a31e-4804-91fe-cec2cfa18116
 		summarizeBy: none
 		sourceColumn: StateProvince
 
@@ -77,7 +77,7 @@ table DimCustomer
 
 	column Country
 		dataType: string
-		lineageTag: a545bbba-d7d6-4827-8d34-322a9f279faa
+		lineageTag: a6c52146-5bf0-4845-99e5-9930f41b2bdc
 		summarizeBy: none
 		sourceColumn: Country
 

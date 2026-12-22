@@ -1,10 +1,10 @@
 table DimProduct
-	lineageTag: 6284ac58-b5c8-4fb3-91b4-0b9fc0d94159
+	lineageTag: 98f59734-4ff1-4655-8dec-98e4977fde00
 
 	column ProductKey
 		dataType: int64
 		formatString: 0
-		lineageTag: dabcdb21-265b-451b-853c-33c1e339f238
+		lineageTag: c2f0aec8-c988-4c30-8d33-c6ae22a29dbd
 		summarizeBy: none
 		sourceColumn: ProductKey
 		isHidden
@@ -13,7 +13,7 @@ table DimProduct
 
 	column ProductCode
 		dataType: string
-		lineageTag: d894f322-e73b-4583-8c80-9d72a3ef22a7
+		lineageTag: 0040a5dc-ef35-4971-96a8-43526c7c0eed
 		summarizeBy: none
 		sourceColumn: ProductCode
 
@@ -21,7 +21,7 @@ table DimProduct
 
 	column Product
 		dataType: string
-		lineageTag: fad6cc73-47f5-4554-b55a-c813d7c544bb
+		lineageTag: 0069a2b7-5953-4850-b7b8-70d55c56ca75
 		summarizeBy: none
 		sourceColumn: Product
 
@@ -29,7 +29,7 @@ table DimProduct
 
 	column Subcategory
 		dataType: string
-		lineageTag: e9d0c043-e3ae-4664-b89b-5b3ded036817
+		lineageTag: 8bcccc4a-163a-4396-abfa-822084a61d36
 		summarizeBy: none
 		sourceColumn: Subcategory
 
@@ -37,7 +37,7 @@ table DimProduct
 
 	column Category
 		dataType: string
-		lineageTag: 65ea6311-bfbe-4e01-bff9-2d04fa81bdd4
+		lineageTag: b986f00a-1817-4b03-9521-817e43ab1ade
 		summarizeBy: none
 		sourceColumn: Category
 
@@ -45,7 +45,7 @@ table DimProduct
 
 	column Color
 		dataType: string
-		lineageTag: 8646b250-2983-4b98-9415-032254a2492d
+		lineageTag: 61d9d72d-dbbb-4e1f-b493-2a2d2b0e2219
 		summarizeBy: none
 		sourceColumn: Color
 
@@ -53,7 +53,7 @@ table DimProduct
 
 	column Model
 		dataType: string
-		lineageTag: dde9b6ae-85f6-4c7e-b4bd-6d2419ac5f1b
+		lineageTag: e77c39bd-62da-4719-a342-a9ca09d5eeec
 		summarizeBy: none
 		sourceColumn: Model
 
@@ -61,7 +61,7 @@ table DimProduct
 
 	column ListPrice
 		dataType: decimal
-		lineageTag: 2d4dc90b-4e75-4956-8a29-aee15b38c604
+		lineageTag: a1ac63f8-df61-4792-bced-5978daa3fb86
 		summarizeBy: sum
 		sourceColumn: ListPrice
 
@@ -69,7 +69,7 @@ table DimProduct
 
 	column ProductStatus
 		dataType: string
-		lineageTag: 6cba9d2a-d820-433a-aee0-aa114df44782
+		lineageTag: 1c5d9790-c246-4199-8722-65aada0fe341
 		summarizeBy: none
 		sourceColumn: ProductStatus
 

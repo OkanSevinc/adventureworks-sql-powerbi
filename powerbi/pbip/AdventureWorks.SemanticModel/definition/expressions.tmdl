@@ -1,5 +1,5 @@
 expression DataUrl = "https://raw.githubusercontent.com/OkanSevinc/adventureworks-sql-powerbi/main/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: 35aa729f-fc77-4bee-8107-c610b11bb9d4
+	lineageTag: 383b1381-70f1-4548-b1a3-f79a34df08db
 
 	annotation PBI_ResultType = Text
 
