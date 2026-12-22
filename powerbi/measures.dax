@@ -1,0 +1,98 @@
+// =============================================================================
+// measures.dax
+// -----------------------------------------------------------------------------
+// DAX measures for the AdventureWorks sales model.
+// Tables (imported from the rpt views): FactSales, DimDate, DimProduct,
+// DimCustomer, DimTerritory. DimDate is marked as the date table on [Date].
+// Create a table called _Measures and add each measure below to it.
+// =============================================================================
+
+// ---------- Base measures -----------------------------------------------------
+
+Revenue =
+SUM ( FactSales[SalesAmount] )
+
+Total Cost =
+SUM ( FactSales[TotalProductCost] )
+
+Gross Profit =
+[Revenue] - [Total Cost]
+
+Gross Margin % =
+DIVIDE ( [Gross Profit], [Revenue] )
+
+Quantity =
+SUM ( FactSales[Quantity] )
+
+Orders =
+DISTINCTCOUNT ( FactSales[SalesOrderNumber] )
+
+Average Order Value =
+DIVIDE ( [Revenue], [Orders] )
+
+Customers =
+DISTINCTCOUNTNOBLANK ( FactSales[CustomerKey] )   // internet channel only (reseller rows have no customer)
+
+// ---------- Time intelligence -------------------------------------------------
+
+Revenue YTD =
+TOTALYTD ( [Revenue], DimDate[Date] )
+
+Revenue PY =
+CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Revenue YoY =
+[Revenue] - [Revenue PY]
+
+Revenue YoY % =
+DIVIDE ( [Revenue YoY], [Revenue PY] )
+
+Revenue PY YTD =
+CALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+Revenue Rolling 3M =
+CALCULATE (
+    [Revenue],
+    DATESINPERIOD ( DimDate[Date], MAX ( DimDate[Date] ), -3, MONTH )
+)
+
+// ---------- Share and ranking -------------------------------------------------
+
+Revenue % of Total =
+DIVIDE ( [Revenue], CALCULATE ( [Revenue], ALLSELECTED () ) )
+
+Revenue % of Category =
+DIVIDE (
+    [Revenue],
+    CALCULATE ( [Revenue], ALLSELECTED ( DimProduct[Product], DimProduct[Subcategory] ) )
+)
+
+Product Rank =
+IF (
+    ISINSCOPE ( DimProduct[Product] ),
+    RANKX ( ALLSELECTED ( DimProduct[Product] ), [Revenue], , DESC, DENSE )
+)
+
+// ---------- Customers ---------------------------------------------------------
+
+New Customers =
+// customers whose first ever order falls inside the selected period
+VAR PeriodStart = MIN ( DimDate[DateKey] )
+RETURN
+    COUNTROWS (
+        FILTER (
+            VALUES ( FactSales[CustomerKey] ),
+            NOT ISBLANK ( FactSales[CustomerKey] )
+                && CALCULATE ( MIN ( FactSales[OrderDateKey] ), ALL ( DimDate ) ) >= PeriodStart
+        )
+    )
+
+Returning Customers =
+[Customers] - [New Customers]
+
+// ---------- Formatting helpers ------------------------------------------------
+
+Revenue YoY Arrow =
+VAR g = [Revenue YoY %]
+RETURN
+    IF ( ISBLANK ( g ), BLANK (), IF ( g >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( g ), "0.0%" ) )
