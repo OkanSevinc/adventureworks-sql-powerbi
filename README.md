@@ -55,7 +55,7 @@ Figures are from the sample data (orders Dec 2010 – Jan 2014; year-over-year c
 
 ## Report
 
-Power BI report screenshots will be added here. The model, measures and page design are documented in [`powerbi/model_and_report.md`](powerbi/model_and_report.md).
+Four report pages built on the rpt views. The model, measures and page design are documented in [`powerbi/model_and_report.md`](powerbi/model_and_report.md).
 
 | Overview | Products |
 |---|---|
