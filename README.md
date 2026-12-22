@@ -53,11 +53,15 @@ Figures are from the sample data (orders Dec 2010 – Jan 2014; year-over-year c
 
 ## Report
 
+Power BI report screenshots will be added here. The model, measures and page design are documented in [`powerbi/model_and_report.md`](powerbi/model_and_report.md).
+
+<!-- Screenshot table: un-comment after adding PNGs to docs/screenshots/
 | Overview | Products |
 |---|---|
 | ![Overview](docs/screenshots/01_overview.png) | ![Products](docs/screenshots/02_products.png) |
 | **Geography** | **Customers** |
 | ![Geography](docs/screenshots/03_geography.png) | ![Customers](docs/screenshots/04_customers.png) |
+-->
 
 ## How to run
 
